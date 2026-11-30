@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "BiologicalClockOfMultimorbidity"
+title: "ComorbidityDynamics"
 abstract: >-
-  Interactive Shiny application accompanying "The biological clock of
-  multimorbidity: temporal dynamics of disease co-occurrence in primary
-  care" -- lets users explore comorbidity networks, sex-stratified
-  comparisons, and their evolution across follow-up windows.
+  Comorbidity Dynamics Explorer: interactive Shiny application accompanying
+  "Temporal dynamics of comorbidity detection in primary care" -- lets users
+  explore comorbidity networks, sex-stratified comparisons, and their
+  evolution across follow-up windows.
 authors:
   - family-names: "Sánchez Valle"
     given-names: "Jon"
@@ -17,10 +17,10 @@ authors:
     affiliation: "Barcelona Supercomputing Center"
     email: "jose.m.fernandez@bsc.es"
     orcid: "https://orcid.org/0000-0002-4806-5140"
-version: 1.0.0
-date-released: "2026-08-25"
-repository-code: "https://github.com/bsc-life/BiologicalClockOfMultimorbidity"
-url: "https://disease-perception.bsc.es/BiologicalClockOfMultimorbidity/"
+version: 1.1.0
+date-released: "2026-11-30"
+repository-code: "https://github.com/bsc-life/ComorbidityDynamics"
+url: "https://disease-perception.bsc.es/ComorbidityDynamics/"
 license: AGPL-3.0-only
 keywords:
   - multimorbidity
@@ -34,7 +34,7 @@ keywords:
 #   e.g.:
 #   type: article
 #   authors: [...]
-#   title: "The biological clock of multimorbidity: temporal dynamics of disease co-occurrence in primary care"
-#   journal: "..."
+#   title: "Temporal dynamics of comorbidity detection in primary care"
+#   journal: "npj Digital Medicine"
 #   year: 2026
 #   doi: "..."

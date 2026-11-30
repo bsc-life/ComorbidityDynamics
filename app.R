@@ -1,5 +1,5 @@
 ## ============================================================
-##  Biological Clock of Multimorbidity — Shiny App
+##  Comorbidity Dynamics Explorer — Shiny App
 ##  Jon Sánchez-Valle et al., 2025
 ##
 ##  Run from inside the ShinyApp/ directory:
@@ -671,7 +671,7 @@ ui <- navbarPage(
         selectInput("sx_type","",
           choices=c(
             "Prevalence differences (volcano)" = "volcano",
-            "Age at diagnosis differences"      = "age",
+            "Age at first recorded diagnosis differences" = "age",
             "Age vs. prevalence (combined)"     = "combined"),
           selected="volcano"),
         hr(), h4("Category filter"),
@@ -702,7 +702,7 @@ ui <- navbarPage(
         )
       ),
       mainPanel(width=9,
-        h3("Sex differences in disease prevalence and age at first diagnosis",
+        h3("Sex differences in disease prevalence and age at first recorded diagnosis",
            align="center"),
         plotlyOutput("sx_plot", height="640px"), hr(),
         h4("Data table"), DTOutput("sx_table")
@@ -838,27 +838,33 @@ ui <- navbarPage(
       h2("About this application", align="center"), br(),
       h4("Data source"),
       p("Analysis of 11 years of EHR data from 5,821,197 individuals in Catalan
-        primary care (SIDIAP, 2008–2018), across nine follow-up windows."),
+        primary care (SIDIAP, 2008–2018), across nine follow-up windows.
+        Diagnoses recorded before 1 January 2008 were not available, so
+        'first diagnosis' always refers to the first diagnosis recorded in the
+        study period, which is not necessarily incident disease."),
       h4("Comorbidity networks"),
       p("Nodes = ICD-10 three-digit diseases (coloured by chapter). Directed edges
-        represent significant comorbidity associations (LFSR ≤ 0.05,
+        represent significant comorbidity associations (LFSR < 0.05,
         CI_low_RR ≥ 1.01, N ≥ 100). Edge width scales with RR (capped at 20).
         Orange edges are directionally significant (dir. FDR < 0.05, θ > 0.5);
-        grey edges are not."),
+        grey edges are not. Direction refers to the order in which diagnoses
+        were recorded, not to the order of disease onset."),
       h4("Follow-up windows"),
       tags$ul(
         tags$li(strong("Cumulative 0–k years:"),
           " total probability of developing disease B by year k."),
         tags$li(strong("Conditional k–(k+1) years:"),
-          " risk in a specific annual interval given disease B was not diagnosed
-            before. Captures late-emerging or residual risk.")
+          " risk in a specific annual interval given disease B had not been
+            recorded before. Captures risk that remains later in follow-up.")
       ),
       h4("Sex differences tab"),
       tags$ul(
         tags$li(strong("Volcano:")," log(OR) of prevalence in women vs. men
           against total cases."),
-        tags$li(strong("Age at diagnosis:")," mean age difference (women − men)
-          at first diagnosis."),
+        tags$li(strong("Age at first recorded diagnosis:")," mean age difference
+          (women − men) at the first diagnosis recorded in 2008–2018. Because
+          earlier diagnoses were not available, this does not necessarily
+          correspond to disease onset."),
         tags$li(strong("Combined:")," both dimensions simultaneously.")
       ),
       h4("Disease Explorer"),
@@ -956,7 +962,7 @@ server <- function(input, output, session) {
         geom_point(size=2.2, alpha=0.75) +
         scale_color_identity() +
         labs(x="log10(Total cases: women + men)",
-             y="Mean age difference  (Women − Men, years)") +
+             y="Mean age difference at first recorded diagnosis (Women − Men, years)") +
         theme_bw(base_size=13) + theme(panel.grid.minor=element_blank())
 
     } else {
@@ -972,7 +978,7 @@ server <- function(input, output, session) {
         geom_hline(yintercept=0, linetype="dashed", colour="grey70") +
         geom_point(size=2.8, alpha=0.75) +
         scale_color_identity() +
-        labs(x="Mean age difference  (Women − Men, years)",
+        labs(x="Mean age difference at first recorded diagnosis (Women − Men, years)",
              y="log(OR)  women vs. men  (prevalence)") +
         theme_bw(base_size=13) + theme(panel.grid.minor=element_blank())
     }
